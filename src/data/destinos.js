@@ -4,7 +4,7 @@
     nombre: 'Llaqta de Machupicchu',
     region: 'Cusco',
     categoria: 'Sitio Arqueológico',
-    imagen: '/img/Machu_Picchu,_Peru.jpg',
+    imagen: 'img/Machu_Picchu,_Peru.jpg',
     horarioAtencion: '06:00 AM - 05:00 PM',
     ubicacion: 'Cusco, Perú',
     circuitos: [
@@ -52,7 +52,7 @@
     nombre: 'Mirador Metálico Líneas de Nasca',
     region: 'Ica',
     categoria: 'Patrimonio Mundial',
-    imagen: 'https://images.unsplash.com/photo-1580619305218-8423a7ef79b4?auto=format&fit=crop&w=1200&q=80',
+    imagen: 'img/nasca.jpg',
     horarioAtencion: '08:00 AM - 05:00 PM',
     ubicacion: 'Ica, Perú',
     circuitos: [
@@ -104,7 +104,7 @@
     nombre: 'Santuario Arqueológico de Pachacámac',
     region: 'Lima',
     categoria: 'Museo y Santuario',
-    imagen: 'https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1200&q=80',
+    imagen: 'img/nasca.jpg',
     horarioAtencion: '09:00 AM - 04:00 PM',
     ubicacion: 'Lima, Perú',
     circuitos: [
