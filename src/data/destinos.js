@@ -104,7 +104,7 @@
     nombre: 'Santuario Arqueológico de Pachacámac',
     region: 'Lima',
     categoria: 'Museo y Santuario',
-    imagen: 'img/nasca.jpg',
+    imagen: 'img/pachacamac.jpg',
     horarioAtencion: '09:00 AM - 04:00 PM',
     ubicacion: 'Lima, Perú',
     circuitos: [
