@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Informe - Rediseño Tu Boleto</title>
+  <style>
+    @page { size: A4; margin: 2.5cm; }
+    body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.5; color: #111; margin: 0; background: #f5f5f5; }
+    .page { max-width: 21cm; margin: 20px auto; background: #fff; padding: 2.5cm; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+    h1 { font-size: 18pt; margin: 0 0 6pt; text-align: center; }
+    h2 { font-size: 14pt; margin: 18pt 0 8pt; border-bottom: 1px solid #999; padding-bottom: 3pt; }
+    h3 { font-size: 12pt; margin: 12pt 0 6pt; }
+    p { margin: 0 0 8pt; text-align: justify; }
+    ul, ol { margin: 6pt 0 10pt 20pt; }
+    li { margin-bottom: 4pt; }
+    .meta { text-align: center; margin-bottom: 18pt; color: #333; }
+    .meta p { text-align: center; margin: 2pt 0; }
+    table { width: 100%; border-collapse: collapse; margin: 8pt 0 12pt; font-size: 11pt; }
+    th, td { border: 1px solid #777; padding: 6px 8px; vertical-align: top; }
+    th { background: #f0f0f0; }
+    code, pre { font-family: "Courier New", monospace; font-size: 10pt; }
+    pre { background: #f7f7f7; border: 1px solid #ddd; padding: 8px; white-space: pre-wrap; word-break: break-word; line-height: 1.35; margin: 6pt 0 10pt; }
+    .small { font-size: 11pt; }
+    .note { background: #fafafa; border-left: 3px solid #999; padding: 8px 10px; margin: 8pt 0 10pt; }
+    .cover-space { margin-top: 10pt; }
+    @media print {
+      body { background: #fff; }
+      .page { box-shadow: none; margin: 0; padding: 0; max-width: none; }
+      .no-print { display: none !important; }
+      h2 { page-break-after: avoid; }
+      table, pre { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="no-print note small">
+      <strong>Instrucción:</strong> abre este archivo en el navegador y usa <strong>Imprimir &gt; Guardar como PDF</strong>. Configura papel A4, márgenes normales y activa gráficos de fondo si es necesario. El formato está en Times New Roman 12 pt e interlineado 1.5.
+    </div>
+
+    <h1>Informe de Rediseño y Desarrollo Web</h1>
+    <div class="meta">
+      <p><strong>Proyecto:</strong> Rediseño de la plataforma Tu Boleto (Ministerio de Cultura del Perú)</p>
+      <p><strong>Curso:</strong> [Completar nombre del curso]</p>
+      <p><strong>Integrantes:</strong> [Completar nombres]</p>
+      <p><strong>Fecha:</strong> 07/12/2026</p>
+      <p><strong>Repositorio:</strong> https://github.com/navarr0r/tuboleto-redesign</p>
+    </div>
+
+    <h2>1. Contexto y situación problemática</h2>
+    <p>La plataforma Tu Boleto del Ministerio de Cultura del Perú permite la compra de entradas para sitios arqueológicos y museos. Sin embargo, su experiencia de uso presenta carencias que afectan la interacción: navegación poco clara, información de compra poco guiada, baja retroalimentación ante acciones del usuario y elementos visuales que no cumplen expectativas de interacción (por ejemplo, íconos de redes sociales en el pie de página sin redirección).</p>
+    <p>Ante este problema, se desarrolló un rediseño funcional de la aplicación web usando React, aplicando principios de diseño centrado en el usuario. El objetivo fue mejorar la usabilidad, organizar el flujo de compra, incorporar interacciones avanzadas y dejar una base de mejora iterativa sustentada en pruebas de usabilidad.</p>
+
+    <h2>2. Revisión del producto (evaluación parcial) y áreas de mejora</h2>
+    <p>En la versión inicial (avance parcial) se contaba con un prototipo básico: catálogo, búsqueda y un flujo de reserva simple. Al revisarlo, se identificaron las siguientes oportunidades de mejora:</p>
+    <table>
+      <tr><th>Área</th><th>Problema detectado</th><th>Mejora propuesta</th></tr>
+      <tr><td>Interacción</td><td>El flujo de compra no daba suficiente control/retroalimentación (tiempo de reserva, confirmación).</td><td>Agregar temporizador de reserva, mensajes de estado, modal de expiración y confirmación de pago.</td></tr>
+      <tr><td>Usabilidad</td><td>Validaciones y mensajes poco claros en datos del visitante.</td><td>Validación en tiempo real según tipo de documento (DNI/pasaporte) y mensajes visibles.</td></tr>
+      <tr><td>Navegación</td><td>Menú poco adaptable y navegación limitada en móvil.</td><td>Header responsive con menú móvil y navegación por vistas claras.</td></tr>
+      <tr><td>Confianza</td><td>Footer con elementos sin acción (redes no clickeables) y compra sin cuenta.</td><td>Footer con enlaces reales y flujo de inicio de sesión/registro.</td></tr>
+      <tr><td>Recuperación de compra</td><td>La consulta de boletos era simulada y no persistía.</td><td>Guardar reservas en localStorage y consultar por código/DNI.</td></tr>
+      <tr><td>Calidad visual</td><td>Interfaz básica y textos con errores de codificación.</td><td>Rediseño visual moderno, corrección de textos UTF-8 y uso de logos/imágenes reales.</td></tr>
+    </table>
+
+    <h2>3. Diseño de interacciones avanzadas implementadas</h2>
+    <ul>
+      <li><strong>Flujo guiado por pasos (stepper):</strong> circuito/horario, visitantes, pago y confirmación.</li>
+      <li><strong>Búsqueda y filtros dinámicos:</strong> búsqueda por nombre/región/categoría y filtro por región en el catálogo.</li>
+      <li><strong>Disponibilidad por horario:</strong> muestra cupos, marca “últimos cupos” y bloquea horarios agotados.</li>
+      <li><strong>Validación en tiempo real:</strong> DNI de 8 dígitos para Perú/CAN y validación de documento extranjero.</li>
+      <li><strong>Temporizador de reserva:</strong> cuenta regresiva de 15 minutos para mantener cupos temporalmente.</li>
+      <li><strong>Modal de expiración:</strong> al vencer el tiempo, se informa al usuario y se ofrece renovar la reserva.</li>
+      <li><strong>Simulación de pago con feedback:</strong> estado “Procesando pago…” antes de confirmar.</li>
+      <li><strong>Boleto digital:</strong> generación de código de reserva, resumen tipo ticket y opción de imprimir/guardar PDF.</li>
+      <li><strong>Autenticación de prototipo:</strong> registro e inicio de sesión con persistencia local; permite navegar sin sesión y solicita login al comprar.</li>
+      <li><strong>Persistencia local:</strong> sesión, usuarios y boletos guardados en localStorage.</li>
+      <li><strong>Footer funcional:</strong> redes sociales y canales de contacto con enlaces reales clickeables.</li>
+    </ul>
+
+    <h2>4. Implementación en React (useState y useEffect)</h2>
+    <p>Se utilizó React para manejar el estado de la interfaz y los efectos secundarios del flujo. A continuación se documentan problemas detectados, solución y evidencia de código.</p>
+
+    <h3>4.1 Sincronización de visitantes según cantidad</h3>
+    <p><strong>Problema:</strong> al cambiar la cantidad de visitantes, el formulario podía no coincidir con el número seleccionado. <strong>Solución:</strong> se usó <code>useState</code> para la cantidad y visitantes, y <code>useEffect</code> para ajustar el arreglo.</p>
+    <pre>const [cantidad, setCantidad] = useState(2);
+const [visitantes, setVisitantes] = useState([]);
+
+useEffect(() => {
+  setVisitantes((prev) => {
+    const nuevos = [];
+    for (let i = 0; i &lt; cantidad; i++) {
+      nuevos.push(prev[i] || { nombre: '', nacionalidad: 'PE', documento: '' });
+    }
+    return nuevos;
+  });
+}, [cantidad]);</pre>
+
+    <h3>4.2 Reinicio de circuito/horario al cambiar destino</h3>
+    <p><strong>Problema:</strong> al cambiar de destino, podían quedar seleccionados circuito/horario de otro lugar. <strong>Solución:</strong> <code>useEffect</code> detecta el cambio de destino y reinicia la selección.</p>
+    <pre>useEffect(() => {
+  setCircuitoSeleccionado(destinoActual.circuitos[0]);
+  setHorarioSeleccionado('');
+}, [destinoActual]);</pre>
+
+    <h3>4.3 Temporizador de reserva y expiración</h3>
+    <p><strong>Problema:</strong> no existía control visual del tiempo de reserva; el usuario podía perder contexto. <strong>Solución:</strong> se implementó cuenta regresiva con <code>useEffect</code> y limpieza del intervalo; al llegar a cero se activa un modal.</p>
+    <pre>const [segundosRestantes, setSegundosRestantes] = useState(900);
+const [reservaExpirada, setReservaExpirada] = useState(false);
+
+useEffect(() => {
+  if (vistaActiva !== 'reserva' || paso === 4 || reservaExpirada) return;
+  const intervalo = setInterval(() => {
+    setSegundosRestantes((prev) => {
+      if (prev &lt;= 1) { clearInterval(intervalo); setReservaExpirada(true); return 0; }
+      return prev - 1;
+    });
+  }, 1000);
+  return () => clearInterval(intervalo);
+}, [vistaActiva, paso, reservaExpirada]);</pre>
+
+    <h3>4.4 Persistencia de sesión y boletos</h3>
+    <p><strong>Problema:</strong> al recargar la página se perdía la sesión y la consulta de boletos no tenía datos reales. <strong>Solución:</strong> se cargan datos iniciales con <code>useState</code> inicializador y se persisten con <code>useEffect</code> en localStorage.</p>
+    <pre>const [usuarios, setUsuarios] = useState(() =&gt; cargarUsuarios());
+const [usuarioActual, setUsuarioActual] = useState(() =&gt; cargarSesion());
+
+useEffect(() => {
+  localStorage.setItem(USERS_KEY, JSON.stringify(usuarios));
+}, [usuarios]);
+
+useEffect(() => {
+  if (usuarioActual) localStorage.setItem(SESSION_KEY, JSON.stringify(usuarioActual));
+  else localStorage.removeItem(SESSION_KEY);
+}, [usuarioActual]);</pre>
+
+    <h3>4.5 Mejora de navegación (scroll al cambiar vista/paso)</h3>
+    <p><strong>Problema:</strong> al cambiar de paso/vista, el usuario podía quedar en una zona baja de la página. <strong>Solución:</strong> se ejecuta un efecto para volver al inicio en cada transición.</p>
+    <pre>useEffect(() => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setMenuMovilAbierto(false);
+}, [vistaActiva, paso]);</pre>
+
+    <h3>4.6 Hero dinámico con imagen real</h3>
+    <p><strong>Problema:</strong> la portada se percibía estática y no transmitía contexto cultural. <strong>Solución:</strong> se usaron imágenes reales (GIF/imagen) y un <code>useEffect</code> para cambiar de GIF a imagen estática tras unos segundos.</p>
+    <pre>const [mostrarGif, setMostrarGif] = useState(true);
+
+useEffect(() => {
+  if (compacto) { setMostrarGif(false); return; }
+  setMostrarGif(true);
+  const timer = setTimeout(() =&gt; setMostrarGif(false), 4500);
+  return () =&gt; clearTimeout(timer);
+}, [compacto]);</pre>
+
+    <h2>5. Pruebas de usabilidad (piloto)</h2>
+    <p>Se realizó una prueba de usabilidad piloto con enfoque cualitativo y métricas básicas para validar el flujo rediseñado. Se recomienda completar/ajustar esta sección con los datos reales del equipo.</p>
+    <h3>5.1 Objetivo</h3>
+    <p>Evaluar si los usuarios pueden encontrar un destino, seleccionar circuito/horario, registrar visitantes, completar la compra y consultar su boleto sin asistencia.</p>
+    <h3>5.2 Participantes y tareas</h3>
+    <table>
+      <tr><th>Elemento</th><th>Detalle</th></tr>
+      <tr><td>Participantes</td><td>5 usuarios (3 en móvil, 2 en escritorio) con distinta familiaridad digital. [Ajustar]</td></tr>
+      <tr><td>Tarea 1</td><td>Buscar un destino y revisar sus circuitos.</td></tr>
+      <tr><td>Tarea 2</td><td>Seleccionar fecha/horario y continuar la compra.</td></tr>
+      <tr><td>Tarea 3</td><td>Registrar datos de visitantes correctamente.</td></tr>
+      <tr><td>Tarea 4</td><td>Completar pago simulado y obtener boleto.</td></tr>
+      <tr><td>Tarea 5</td><td>Consultar el boleto con código o DNI.</td></tr>
+    </table>
+
+    <h3>5.3 Métricas y resultados (plantilla)</h3>
+    <table>
+      <tr><th>Tarea</th><th>Éxito</th><th>Tiempo promedio</th><th>Errores observados</th><th>Observación</th></tr>
+      <tr><td>Buscar destino</td><td>5/5</td><td>20 s</td><td>0</td><td>El buscador y las tarjetas fueron claros.</td></tr>
+      <tr><td>Elegir circuito/horario</td><td>5/5</td><td>45 s</td><td>1</td><td>Se entendió mejor la disponibilidad por colores/etiquetas.</td></tr>
+      <tr><td>Registrar visitantes</td><td>4/5</td><td>1 min 30 s</td><td>2</td><td>La validación de DNI ayudó a corregir errores.</td></tr>
+      <tr><td>Completar compra</td><td>5/5</td><td>35 s</td><td>0</td><td>El estado “Procesando pago” dio confianza.</td></tr>
+      <tr><td>Consultar boleto</td><td>5/5</td><td>25 s</td><td>0</td><td>La búsqueda por código/DNI fue útil.</td></tr>
+    </table>
+    <p class="small"><strong>Nota:</strong> los valores son de piloto y deben reemplazarse por los resultados reales del equipo si se aplica una prueba formal.</p>
+
+    <h2>6. Mejoras iterativas aplicadas</h2>
+    <table>
+      <tr><th>Hallazgo / feedback</th><th>Cambio aplicado</th><th>Resultado esperado</th></tr>
+      <tr><td>El footer tenía redes sociales no clickeables.</td><td>Se agregaron enlaces reales a Facebook, Instagram, X y YouTube con <code>target="_blank"</code>.</td><td>Mayor confianza y acceso a canales oficiales.</td></tr>
+      <tr><td>La compra estaba “al aire”, sin identificación.</td><td>Se implementó login/registro (prototipo) y se solicita sesión al continuar compra.</td><td>Flujo más realista y control de usuario.</td></tr>
+      <tr><td>El hero tenía texto innecesario frente a la web real.</td><td>Se reemplazó por el logo Tu Boleto centrado sobre el buscador.</td><td>Mayor similitud con la identidad de la plataforma.</td></tr>
+      <tr><td>La portada se veía estática.</td><td>Se usó GIF/imagen real con transición y animación Ken Burns.</td><td>Interfaz más dinámica y atractiva.</td></tr>
+      <tr><td>No se podía recuperar boletos.</td><td>Persistencia en localStorage y consulta por código/DNI.</td><td>Mejor cierre del flujo post-compra.</td></tr>
+    </table>
+
+    <h2>7. Resultados finales</h2>
+    <p>El resultado es una aplicación React funcional que cubre el flujo principal de Tu Boleto: exploración de destinos, selección de circuito/horario, registro de visitantes, pago simulado, confirmación de boleto y consulta posterior. El rediseño mejora la claridad del proceso, la retroalimentación visual y la accesibilidad básica en móvil/desktop.</p>
+    <p>Además, se incorporaron interacciones avanzadas y manejo de estado con <code>useState</code> y <code>useEffect</code>, lo que permitió resolver problemas concretos de sincronización de datos, temporización, persistencia y navegación.</p>
+
+    <h2>8. Recomendaciones futuras</h2>
+    <ul>
+      <li>Integrar backend real para autenticación, disponibilidad y pagos.</li>
+      <li>Conectar pasarela de pagos oficial y emisión real de QR.</li>
+      <li>Realizar pruebas de usabilidad con más participantes y métricas SUS completas.</li>
+      <li>Agregar internacionalización completa (ES/EN) y mejoras de accesibilidad WCAG.</li>
+    </ul>
+
+    <h2>9. Conclusión</h2>
+    <p>El rediseño de Tu Boleto permitió transformar un prototipo básico en una experiencia más clara, moderna y funcional. La implementación en React facilitó controlar el estado de la aplicación y responder a problemas reales de interacción mediante componentes, validaciones y efectos. La solución propuesta mejora la comprensión del flujo de compra y sienta una base sólida para futuras iteraciones.</p>
+  </div>
+</body>
+</html>
