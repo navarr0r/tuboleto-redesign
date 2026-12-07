@@ -78,7 +78,7 @@
     nombre: 'Fortaleza de Kuélap',
     region: 'Amazonas',
     categoria: 'Sitio Arqueológico',
-    imagen: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1200&q=80',
+    imagen: 'img/Kuelap.jpg',
     horarioAtencion: '08:30 AM - 04:30 PM',
     ubicacion: 'Amazonas, Perú',
     circuitos: [
